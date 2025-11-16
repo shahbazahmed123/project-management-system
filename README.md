@@ -1,66 +1,284 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Project Management System API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive Laravel-based Project Management System with REST API, featuring authentication, role-based access control, task management, notifications, and comprehensive testing.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Authentication & Authorization**: JWT-based authentication with role-based access control (Admin, Manager, User)
+- **Project Management**: Full CRUD operations for projects (Admin only)
+- **Task Management**: Task creation, assignment, and status tracking
+- **Comments System**: Task commenting functionality
+- **Notifications**: Email notifications for task assignments (queued)
+- **Caching**: Optimized project listings with cache invalidation
+- **Middleware**: Custom logging and role-checking middleware
+- **Services & Traits**: Reusable business logic and query scopes
+- **Comprehensive Testing**: 85%+ test coverage with feature and unit tests
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Framework**: Laravel 10.x
+- **Authentication**: Laravel Sanctum
+- **Database**: MySQL
+- **Queue**: Database driver
+- **Cache**: File driver
+- **Testing**: PHPUnit with Feature & Unit tests
 
-## Learning Laravel
+## Installation & Setup
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Prerequisites
+- PHP 8.1+
+- Composer
+- MySQL
+- Laragon (or similar local development environment)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Installation Steps
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd project-management-system
+   ```
 
-## Laravel Sponsors
+2. **Install dependencies**
+   ```bash
+   composer install
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+3. **Environment setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-### Premium Partners
+4. **Configure database**
+   Update `.env` file with your database credentials:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=project_management_system
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+5. **Run migrations and seeders**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
 
-## Contributing
+6. **Start the development server**
+   ```bash
+   php artisan serve
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+7. **Start the queue worker** (for notifications)
+   ```bash
+   php artisan queue:work
+   ```
 
-## Code of Conduct
+## Seeded Data
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The system comes pre-populated with:
+- **3 Admins**: Full system access
+- **3 Managers**: Task management capabilities
+- **5 Users**: Basic task assignment and commenting
+- **5 Projects**: Sample projects with various statuses
+- **10 Tasks**: Distributed across projects and users
+- **10 Comments**: Sample task discussions
 
-## Security Vulnerabilities
+## API Documentation
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Authentication Endpoints
+
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|---------|
+| POST | `/api/register` | User registration | Public |
+| POST | `/api/login` | User login | Public |
+| POST | `/api/logout` | User logout | Authenticated |
+| GET | `/api/me` | Get user profile | Authenticated |
+
+### Project Endpoints
+
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|---------|
+| GET | `/api/projects` | List all projects | Authenticated |
+| GET | `/api/projects/{id}` | Get project details | Authenticated |
+| POST | `/api/projects` | Create project | Admin only |
+| PUT | `/api/projects/{id}` | Update project | Admin only |
+| DELETE | `/api/projects/{id}` | Delete project | Admin only |
+
+### Task Endpoints
+
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|---------|
+| GET | `/api/projects/{project_id}/tasks` | List project tasks | Authenticated |
+| GET | `/api/tasks/{id}` | Get task details | Authenticated |
+| POST | `/api/projects/{project_id}/tasks` | Create task | Manager only |
+| PUT | `/api/tasks/{id}` | Update task | Manager/Assigned user |
+| DELETE | `/api/tasks/{id}` | Delete task | Manager only |
+
+### Comment Endpoints
+
+| Method | Endpoint | Description | Access |
+|--------|----------|-------------|---------|
+| GET | `/api/tasks/{task_id}/comments` | List task comments | Authenticated |
+| POST | `/api/tasks/{task_id}/comments` | Add comment | Authenticated |
+
+## Authentication
+
+The API uses Laravel Sanctum for authentication. Include the Bearer token in the Authorization header:
+
+```
+Authorization: Bearer {your-token-here}
+```
+
+## Role-Based Access Control
+
+### Admin
+- Full project CRUD operations
+- View all projects and tasks
+- Cannot be assigned tasks
+
+### Manager
+- Create, update, and delete tasks
+- Update any task regardless of assignment
+- Can be assigned tasks
+- View all projects and tasks
+
+### User
+- Can only update tasks assigned to them
+- Add comments to any task
+- View all projects and tasks
+
+## Testing
+
+### Test Database Setup
+
+Before running tests, ensure you have a separate test database configured:
+
+1. **Create test database**
+   ```bash
+   mysql -u root -e "CREATE DATABASE IF NOT EXISTS project_management_system_test;"
+   ```
+
+2. **Create `.env.testing` file** (already included in project)
+   ```env
+   APP_NAME=Laravel
+   APP_ENV=testing
+   APP_KEY=base64:JpIp5yziB0uFbJ2yLZikInJvMV1J/CL1jI6dCf6g5r0=
+   APP_DEBUG=true
+   APP_URL=http://localhost
+
+   LOG_CHANNEL=stack
+   LOG_DEPRECATIONS_CHANNEL=null
+   LOG_LEVEL=debug
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=project_management_system_test
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+   BROADCAST_DRIVER=log
+   CACHE_DRIVER=array
+   FILESYSTEM_DISK=local
+   QUEUE_CONNECTION=sync
+   SESSION_DRIVER=array
+
+   MAIL_MAILER=array
+   ```
+
+### Running Tests
+
+Run the comprehensive test suite:
+
+```bash
+# Run all tests
+php artisan test
+
+# Run with coverage (requires Xdebug)
+php artisan test --coverage
+
+# Run specific test types
+php artisan test --testsuite=Feature
+php artisan test --testsuite=Unit
+```
+
+### Test Database Behavior
+
+**Important**: Tests use a separate database and create fresh data for each test:
+- **Main Database**: `project_management_system` (contains seeded data for development)
+- **Test Database**: `project_management_system_test` (clean slate for each test)
+- Tests use **factories** to create test data, not seeders
+- Each test starts with an empty database for isolation and reliability
+
+### Test Coverage
+- **Feature Tests**: Authentication, Projects, Tasks, Comments
+- **Unit Tests**: TaskAssignmentService business logic
+- **Coverage**: 85%+ across controllers and services
+- **Total**: 32 tests with 161 assertions
+
+## Architecture
+
+### Models & Relationships
+- **User**: hasMany(Project, Task, Comment)
+- **Project**: belongsTo(User), hasMany(Task)
+- **Task**: belongsTo(Project, User), hasMany(Comment)
+- **Comment**: belongsTo(Task, User)
+
+### Services
+- **TaskAssignmentService**: Handles task assignment logic with validation
+
+### Traits
+- **CommonQueryScopes**: Reusable query scopes for filtering and searching
+
+### Middleware
+- **CheckRole**: Role-based authorization
+- **LogUserActivity**: User activity logging
+
+### Notifications
+- **TaskAssigned**: Queued email notification for task assignments
+
+## Caching Strategy
+
+- Project listings are cached for 1 hour
+- Cache is invalidated on project create/update/delete operations
+- Uses Laravel's built-in cache facade with file driver
+
+## Queue System
+
+- Uses database queue driver for reliability
+- TaskAssigned notifications are queued for performance
+- Run `php artisan queue:work` to process jobs
+
+## Error Handling
+
+- Consistent JSON error responses
+- Proper HTTP status codes
+- Validation error messages
+- Exception handling for edge cases
+
+## Security Features
+
+- CSRF protection disabled for API routes
+- Rate limiting on API routes
+- Input validation and sanitization
+- Role-based authorization
+- Secure password hashing
+
+## Development Notes
+
+- Follow Laravel best practices and coding standards
+- Use factories and seeders for test data
+- Implement proper error handling and logging
+- Maintain high test coverage
+- Use meaningful commit messages
+
+## Postman Collection
+
+Import the included Postman collection (`postman_collection.json`) to test all API endpoints with pre-configured requests and authentication.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
